@@ -42,7 +42,7 @@ final class UpdateProductController
                 return ApiResponse::invalidPayload($violations);
             }
 
-            ($this->updateProduct)(UpdateProductRequest::fromArray($data)->toDto($id));
+            ($this->updateProduct)(UpdateProductRequest::toDto($id, $data));
 
             return ApiResponse::noContent();
         } catch (ProductNotFoundException) {

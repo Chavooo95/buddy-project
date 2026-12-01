@@ -6,16 +6,10 @@ namespace App\Product\Infrastructure\Http\Request;
 use App\Product\Application\ProductCreator\CreateProductDto;
 use InvalidArgumentException;
 
-final readonly class CreateProductRequest
+final class CreateProductRequest
 {
-    private function __construct(
-        public string $name,
-        public float $price,
-    ) {
-    }
-
     /** @param array<mixed> $data */
-    public static function fromArray(array $data): self
+    public static function toDto(array $data): CreateProductDto
     {
         $name = $data['name'] ?? null;
         $price = $data['price'] ?? null;
@@ -28,11 +22,6 @@ final readonly class CreateProductRequest
             throw new InvalidArgumentException('price must be numeric');
         }
 
-        return new self($name, (float) $price);
-    }
-
-    public function toDto(): CreateProductDto
-    {
-        return new CreateProductDto($this->name, $this->price);
+        return new CreateProductDto($name, (float) $price);
     }
 }
