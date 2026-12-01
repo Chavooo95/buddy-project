@@ -6,16 +6,10 @@ namespace App\Product\Infrastructure\Http\Request;
 use App\Product\Application\ProductUpdater\UpdateProductDto;
 use InvalidArgumentException;
 
-final readonly class UpdateProductRequest
+final class UpdateProductRequest
 {
-    private function __construct(
-        public ?string $name = null,
-        public ?float $price = null,
-    ) {
-    }
-
     /** @param array<mixed> $data */
-    public static function fromArray(array $data): self
+    public static function toDto(string $id, array $data): UpdateProductDto
     {
         $name = $data['name'] ?? null;
         $price = $data['price'] ?? null;
@@ -28,11 +22,6 @@ final readonly class UpdateProductRequest
             throw new InvalidArgumentException('price must be numeric');
         }
 
-        return new self($name, $price === null ? null : (float) $price);
-    }
-
-    public function toDto(string $id): UpdateProductDto
-    {
-        return new UpdateProductDto($id, $this->name, $this->price);
+        return new UpdateProductDto($id, $name, $price === null ? null : (float) $price);
     }
 }
