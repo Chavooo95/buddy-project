@@ -9,7 +9,7 @@ use App\Product\Application\Responses\ProductResponse;
 use App\Product\Domain\Repository\ProductRepositoryInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Test\Data\Product\Infrastructure\Repository\InMemoryProductRepository;
+use Test\Product\Infrastructure\Persistence\InMemory\InMemoryProductRepository;
 
 final class ProductCreatorTest extends TestCase
 {

@@ -7,7 +7,7 @@ use App\Product\Application\Responses\ProductResponse;
 use App\Product\Domain\ValueObject\ProductName;
 use DateTimeInterface;
 use PHPUnit\Framework\TestCase;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class ProductResponseTest extends TestCase
 {

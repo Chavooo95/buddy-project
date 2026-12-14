@@ -7,7 +7,7 @@ use App\Product\Application\ProductByNameFinder\ProductByNameFinder;
 use App\Product\Application\Responses\ProductsResponse;
 use App\Product\Domain\Repository\ProductRepositoryInterface;
 use PHPUnit\Framework\TestCase;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class ProductByNameFinderTest extends TestCase
 {
