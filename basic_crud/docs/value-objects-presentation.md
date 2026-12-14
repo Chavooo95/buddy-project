@@ -404,4 +404,4 @@ To model the domain with types that **can't be wrong**.
 
 VO: `src/Product/Entity/ValueObjects/ProductName.php`
 Exception: `src/Product/Entity/ValueObjects/Exception/ProductNameException.php`
-Tests: `tests/Product/ValueObjects/ProductNameTest.php`
+Tests: `tests/Product/Domain/ValueObject/ProductNameTest.php`

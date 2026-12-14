@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Test\Data\Product\Infrastructure\Repository;
+namespace Test\Product\Infrastructure\Persistence\InMemory;
 
 use App\Product\Domain\Product;
 use App\Product\Domain\Repository\ProductRepositoryInterface;

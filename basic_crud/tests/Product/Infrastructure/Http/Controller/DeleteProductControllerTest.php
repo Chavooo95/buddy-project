@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Test\E2E\Product;
+namespace Test\Product\Infrastructure\Http\Controller;
 
 use App\Product\Domain\Repository\ProductRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Uid\Ulid;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class DeleteProductControllerTest extends WebTestCase
 {

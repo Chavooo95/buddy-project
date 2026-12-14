@@ -9,7 +9,7 @@ use App\Product\Domain\Repository\ProductRepositoryInterface;
 use App\Product\Domain\ValueObject\ProductId;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Ulid;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class ProductShowerTest extends TestCase
 {

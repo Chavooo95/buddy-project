@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Test\Integration\Product\Repository;
+namespace Test\Product\Infrastructure\Persistence\Doctrine;
 
 use App\Product\Domain\ValueObject\ProductId;
 use App\Product\Infrastructure\Persistence\Doctrine\ProductORMRepository;
@@ -10,7 +10,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Uid\Ulid;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class ProductORMRepositoryTest extends KernelTestCase
 {

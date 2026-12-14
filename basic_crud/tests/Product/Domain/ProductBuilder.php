@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Test\Data\Product\Domain;
+namespace Test\Product\Domain;
 
 use App\Product\Domain\Product;
 use App\Product\Domain\ValueObject\ProductId;

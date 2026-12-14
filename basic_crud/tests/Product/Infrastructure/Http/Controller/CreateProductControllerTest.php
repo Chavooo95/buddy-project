@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Test\E2E\Product;
+namespace Test\Product\Infrastructure\Http\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Test\Data\Product\Domain\ProductBuilder;
+use Test\Product\Domain\ProductBuilder;
 
 final class CreateProductControllerTest extends WebTestCase
 {

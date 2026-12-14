@@ -22,10 +22,10 @@ services:
 
 when@test:
   services:
-    Test\Data\Product\Infrastructure\Repository\:
-      resource: '../tests/Data/Product/Infrastructure/Repository/'
+    Test\Product\Infrastructure\Persistence\InMemory\:
+      resource: '../tests/Product/Infrastructure/Persistence/InMemory/'
       autowire: true
       autoconfigure: true
 
     App\Product\Domain\Repository\ProductRepositoryInterface:
-      alias: Test\Data\Product\Infrastructure\Repository\InMemoryProductRepository
+      alias: Test\Product\Infrastructure\Persistence\InMemory\InMemoryProductRepository
