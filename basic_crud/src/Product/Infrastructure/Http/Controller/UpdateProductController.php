@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace App\Product\Infrastructure\Http\Controller;
 
-use App\Product\Application\ProductUpdater\ProductUpdater;
 use App\Product\Domain\Exception\ProductNotFoundException;
 use App\Product\Infrastructure\Http\Request\Constraint\UpdateProductConstraints;
 use App\Product\Infrastructure\Http\Request\UpdateProductRequest;
+use App\Shared\Domain\Bus\Command\CommandBus;
 use App\Shared\Infrastructure\Http\ApiResponse;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,13 +18,10 @@ use Throwable;
 #[Route('/api/products/{id}', name: 'product_update', methods: ['PUT'])]
 final class UpdateProductController
 {
-    private ProductUpdater $updateProduct;
-    private ValidatorInterface $validator;
-
-    public function __construct(ProductUpdater $updateProduct, ValidatorInterface $validator)
-    {
-        $this->updateProduct = $updateProduct;
-        $this->validator = $validator;
+    public function __construct(
+        private readonly CommandBus $commandBus,
+        private readonly ValidatorInterface $validator,
+    ) {
     }
 
     public function __invoke(string $id, Request $request): JsonResponse
@@ -42,7 +39,7 @@ final class UpdateProductController
                 return ApiResponse::invalidPayload($violations);
             }
 
-            ($this->updateProduct)(UpdateProductRequest::toDto($id, $data));
+            $this->commandBus->dispatch(UpdateProductRequest::toCommand($id, $data));
 
             return ApiResponse::noContent();
         } catch (ProductNotFoundException) {

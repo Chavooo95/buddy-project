@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace App\Product\Infrastructure\Http\Request;
 
-use App\Product\Application\ProductCreator\CreateProductDto;
+use App\Product\Application\Create\CreateProductCommand;
 use InvalidArgumentException;
 
 final class CreateProductRequest
 {
     /** @param array<mixed> $data */
-    public static function toDto(array $data): CreateProductDto
+    public static function toCommand(string $id, array $data): CreateProductCommand
     {
         $name = $data['name'] ?? null;
         $price = $data['price'] ?? null;
@@ -22,6 +22,6 @@ final class CreateProductRequest
             throw new InvalidArgumentException('price must be numeric');
         }
 
-        return new CreateProductDto($name, (float) $price);
+        return new CreateProductCommand($id, $name, (float) $price);
     }
 }

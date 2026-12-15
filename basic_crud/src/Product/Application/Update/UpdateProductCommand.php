@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Product\Application\ProductUpdater;
+namespace App\Product\Application\Update;
 
-final readonly class UpdateProductDto
+use App\Shared\Domain\Bus\Command\Command;
+
+final readonly class UpdateProductCommand implements Command
 {
     public function __construct(
         public string $id,

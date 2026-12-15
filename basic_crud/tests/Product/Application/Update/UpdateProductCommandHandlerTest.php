@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Test\Product\Application\ProductUpdater;
+namespace Test\Product\Application\Update;
 
-use App\Product\Application\ProductUpdater\ProductUpdater;
-use App\Product\Application\ProductUpdater\UpdateProductDto;
+use App\Product\Application\Update\UpdateProductCommand;
+use App\Product\Application\Update\UpdateProductCommandHandler;
 use App\Product\Domain\Exception\ProductNotFoundException;
 use App\Product\Domain\Product;
 use App\Product\Domain\Repository\ProductRepositoryInterface;
@@ -15,7 +15,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Ulid;
 
-final class ProductUpdaterTest extends TestCase
+final class UpdateProductCommandHandlerTest extends TestCase
 {
     public function test_it_throws_when_the_product_is_not_found(): void
     {
@@ -28,11 +28,11 @@ final class ProductUpdaterTest extends TestCase
             ->willReturn(null);
         $repository->expects($this->never())->method('save');
 
-        $useCase = new ProductUpdater($repository);
+        $handler = new UpdateProductCommandHandler($repository);
 
         $this->expectException(ProductNotFoundException::class);
 
-        $useCase(new UpdateProductDto($id, name: 'New'));
+        $handler(new UpdateProductCommand($id, name: 'New'));
     }
 
     public function test_it_updates_and_saves_the_product_when_found(): void
@@ -54,9 +54,9 @@ final class ProductUpdaterTest extends TestCase
             ->willReturn($product);
         $repository->expects($this->once())->method('save')->with($product);
 
-        $useCase = new ProductUpdater($repository);
+        $handler = new UpdateProductCommandHandler($repository);
 
-        $useCase(new UpdateProductDto('01HZZZZZZZZZZZZZZZZZZZZZZZ', 'New Name', 99.99));
+        $handler(new UpdateProductCommand('01HZZZZZZZZZZZZZZZZZZZZZZZ', 'New Name', 99.99));
     }
 
     public function test_it_only_touches_the_fields_that_were_sent(): void
@@ -69,9 +69,9 @@ final class ProductUpdaterTest extends TestCase
         $repository->expects($this->once())->method('find')->willReturn($product);
         $repository->expects($this->once())->method('save');
 
-        $useCase = new ProductUpdater($repository);
+        $handler = new UpdateProductCommandHandler($repository);
 
-        $useCase(new UpdateProductDto('01HZZZZZZZZZZZZZZZZZZZZZZZ', name: 'New Name'));
+        $handler(new UpdateProductCommand('01HZZZZZZZZZZZZZZZZZZZZZZZ', name: 'New Name'));
     }
 
     public function test_it_rejects_an_empty_name(): void
@@ -82,9 +82,9 @@ final class ProductUpdaterTest extends TestCase
         $repository->expects($this->once())->method('find')->willReturn($product);
         $repository->expects($this->never())->method('save');
 
-        $useCase = new ProductUpdater($repository);
+        $handler = new UpdateProductCommandHandler($repository);
 
         $this->expectException(InvalidArgumentException::class);
-        $useCase(new UpdateProductDto('01HZZZZZZZZZZZZZZZZZZZZZZZ', name: '   '));
+        $handler(new UpdateProductCommand('01HZZZZZZZZZZZZZZZZZZZZZZZ', name: '   '));
     }
 }
