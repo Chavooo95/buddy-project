@@ -17,6 +17,11 @@ final class MessengerQueryBus implements QueryBus
     {
     }
 
+    /**
+     * @template TResponse of Response|null
+     * @param Query<TResponse> $query
+     * @return TResponse
+     */
     public function ask(Query $query): ?Response
     {
         try {
@@ -31,6 +36,7 @@ final class MessengerQueryBus implements QueryBus
             throw new LogicException(sprintf('Handler for "%s" must return a %s', $query::class, Response::class));
         }
 
+        /** @var TResponse $result */
         return $result;
     }
 }

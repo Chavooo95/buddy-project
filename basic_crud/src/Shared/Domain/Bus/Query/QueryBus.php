@@ -5,5 +5,10 @@ namespace App\Shared\Domain\Bus\Query;
 
 interface QueryBus
 {
+    /**
+     * @template TResponse of Response|null
+     * @param Query<TResponse> $query
+     * @return TResponse
+     */
     public function ask(Query $query): ?Response;
 }

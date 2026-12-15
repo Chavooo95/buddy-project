@@ -4,8 +4,9 @@ declare(strict_types=1);
 namespace App\Product\Application\Responses;
 
 use App\Product\Domain\Product;
+use App\Shared\Domain\Bus\Query\Response;
 
-final readonly class ProductsResponse
+final readonly class ProductsResponse implements Response
 {
     /** @param list<ProductResponse> $products */
     private function __construct(
