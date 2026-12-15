@@ -4,9 +4,10 @@ declare(strict_types=1);
 namespace App\Product\Application\Responses;
 
 use App\Product\Domain\Product;
+use App\Shared\Domain\Bus\Query\Response;
 use DateTimeInterface;
 
-final readonly class ProductResponse
+final readonly class ProductResponse implements Response
 {
     private const int PRICE_DECIMALS = 2;
 

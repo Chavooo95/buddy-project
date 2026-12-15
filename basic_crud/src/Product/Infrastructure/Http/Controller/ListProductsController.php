@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Product\Infrastructure\Http\Controller;
 
-use App\Product\Application\ProductLister\ProductLister;
+use App\Product\Application\List\ListProductsQuery;
+use App\Shared\Domain\Bus\Query\QueryBus;
 use App\Shared\Infrastructure\Http\ApiResponse;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,18 +15,15 @@ use Throwable;
 #[Route('/api/products', name: 'product_list', methods: ['GET'])]
 final class ListProductsController
 {
-    private ProductLister $listProducts;
-
-    public function __construct(ProductLister $listProducts)
+    public function __construct(private readonly QueryBus $queryBus)
     {
-        $this->listProducts = $listProducts;
     }
 
     public function __invoke(Request $request): JsonResponse
     {
         try {
             $search = $request->query->get('search');
-            $products = ($this->listProducts)($search);
+            $products = $this->queryBus->ask(new ListProductsQuery($search));
 
             return ApiResponse::collection($products->toArray());
         } catch (Throwable $e) {

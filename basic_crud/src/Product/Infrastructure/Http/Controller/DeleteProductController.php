@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 namespace App\Product\Infrastructure\Http\Controller;
 
-use App\Product\Application\ProductDeleter\ProductDeleter;
+use App\Product\Application\Delete\DeleteProductCommand;
 use App\Product\Domain\Exception\ProductNotFoundException;
+use App\Shared\Domain\Bus\Command\CommandBus;
 use App\Shared\Infrastructure\Http\ApiResponse;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -14,17 +15,14 @@ use Throwable;
 #[Route('/api/products/{id}', name: 'product_delete', methods: ['DELETE'])]
 final class DeleteProductController
 {
-    private ProductDeleter $deleteProduct;
-
-    public function __construct(ProductDeleter $deleteProduct)
+    public function __construct(private readonly CommandBus $commandBus)
     {
-        $this->deleteProduct = $deleteProduct;
     }
 
     public function __invoke(string $id): JsonResponse
     {
         try {
-            ($this->deleteProduct)($id);
+            $this->commandBus->dispatch(new DeleteProductCommand($id));
 
             return ApiResponse::noContent();
         } catch (ProductNotFoundException) {
