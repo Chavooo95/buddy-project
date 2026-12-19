@@ -73,7 +73,7 @@ public function createProduct(array $data): Product
 ./switch_database.sh sqlite
 curl -X POST http://localhost:8000/api/products \
   -H "Content-Type: application/json" \
-  -d '{"name": "SQLite Product", "price": 19.99}'
+  -d '{"id": "01JFZ8Y5Q2X3K4M5N6P7R8S9T1", "name": "SQLite Product", "price": 19.99}'
 ```
 
 ### 2. Switch to MySQL:
@@ -81,7 +81,7 @@ curl -X POST http://localhost:8000/api/products \
 ./switch_database.sh mysql
 curl -X POST http://localhost:8000/api/products \
   -H "Content-Type: application/json" \
-  -d '{"name": "MySQL Product", "price": 29.99}'
+  -d '{"id": "01JFZ8Y5Q2X3K4M5N6P7R8S9T2", "name": "MySQL Product", "price": 29.99}'
 ```
 
 ### 3. Switch to MongoDB:
@@ -89,7 +89,7 @@ curl -X POST http://localhost:8000/api/products \
 ./switch_database.sh mongodb  
 curl -X POST http://localhost:8000/api/products \
   -H "Content-Type: application/json" \
-  -d '{"name": "MongoDB Product", "price": 39.99}'
+  -d '{"id": "01JFZ8Y5Q2X3K4M5N6P7R8S9T3", "name": "MongoDB Product", "price": 39.99}'
 ```
 
 **Result**: Same API, same responses, different storage! 🎉

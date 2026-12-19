@@ -9,10 +9,15 @@ use InvalidArgumentException;
 final class CreateProductRequest
 {
     /** @param array<mixed> $data */
-    public static function toCommand(string $id, array $data): CreateProductCommand
+    public static function toCommand(array $data): CreateProductCommand
     {
+        $id = $data['id'] ?? null;
         $name = $data['name'] ?? null;
         $price = $data['price'] ?? null;
+
+        if (!is_string($id)) {
+            throw new InvalidArgumentException('id must be a string');
+        }
 
         if (!is_string($name)) {
             throw new InvalidArgumentException('name must be a string');
