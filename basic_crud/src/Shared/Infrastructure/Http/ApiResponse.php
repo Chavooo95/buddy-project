@@ -48,6 +48,11 @@ final class ApiResponse
         return self::error('not_found', $detail, 404);
     }
 
+    public static function conflict(string $detail): JsonResponse
+    {
+        return self::error('conflict', $detail, 409);
+    }
+
     public static function invalidJson(): JsonResponse
     {
         return self::error('invalid_json', 'Invalid JSON provided', 400);

@@ -38,7 +38,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"name\": \"Gaming Keyboard\",\n    \"price\": 89.99\n}"
+					"raw": "{\n    \"id\": \"01JFZ8Y5Q2X3K4M5N6P7R8S9T0\",\n    \"name\": \"Gaming Keyboard\",\n    \"price\": 89.99\n}"
 				},
 				"url": {
 					"raw": "http://localhost:8000/api/products",

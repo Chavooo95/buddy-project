@@ -11,6 +11,10 @@ final class CreateProductConstraints
     {
         return new Assert\Collection(
             fields: [
+                'id' => [
+                    new Assert\NotBlank(message: 'must not be blank'),
+                    new Assert\Type(type: 'string', message: 'must be a string'),
+                ],
                 'name' => [
                     new Assert\NotBlank(message: 'must not be blank'),
                     new Assert\Type(type: 'string', message: 'must be a string'),

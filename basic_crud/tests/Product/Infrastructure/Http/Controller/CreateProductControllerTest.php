@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Test\Product\Infrastructure\Http\Controller;
 
+use App\Product\Domain\Repository\ProductRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Uid\Ulid;
 use Test\Product\Domain\ProductBuilder;
 
 final class CreateProductControllerTest extends WebTestCase
@@ -20,7 +22,7 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['name' => $product->name()->value, 'price' => $product->price()->value])
+            json_encode(['id' => $product->id()->value, 'name' => $product->name()->value, 'price' => $product->price()->value])
         );
 
         $this->assertResponseStatusCodeSame(201);
@@ -29,7 +31,7 @@ final class CreateProductControllerTest extends WebTestCase
 
         $this->assertEquals($product->name()->value, $body['data']['name']);
         $this->assertEquals($product->price()->value, $body['data']['price']);
-        $this->assertNotEmpty($body['data']['id']);
+        $this->assertEquals($product->id()->value, $body['data']['id']);
     }
 
     public function test_it_points_the_location_header_at_the_new_product(): void
@@ -43,15 +45,12 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['name' => $product->name()->value, 'price' => $product->price()->value])
+            json_encode(['id' => $product->id()->value, 'name' => $product->name()->value, 'price' => $product->price()->value])
         );
 
         $this->assertResponseStatusCodeSame(201);
-
-        $body = json_decode($client->getResponse()->getContent(), true);
-
         $this->assertEquals(
-            '/api/products/' . $body['data']['id'],
+            '/api/products/' . $product->id()->value,
             $client->getResponse()->headers->get('Location')
         );
     }
@@ -66,7 +65,7 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['price' => 29.99])
+            json_encode(['id' => (string) new Ulid(), 'price' => 29.99])
         );
 
         $this->assertResponseStatusCodeSame(400);
@@ -108,7 +107,7 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['name' => $product->name()->value, 'price' => '10.98'])
+            json_encode(['id' => $product->id()->value, 'name' => $product->name()->value, 'price' => '10.98'])
         );
 
         $this->assertResponseStatusCodeSame(201);
@@ -130,7 +129,7 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['name' => $product->name()->value, 'price' => 'abc'])
+            json_encode(['id' => $product->id()->value, 'name' => $product->name()->value, 'price' => 'abc'])
         );
 
         $this->assertResponseStatusCodeSame(400);
@@ -151,7 +150,7 @@ final class CreateProductControllerTest extends WebTestCase
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['name' => 'Keyboard', 'price' => 29.99, 'discount' => 5])
+            json_encode(['id' => (string) new Ulid(), 'name' => 'Keyboard', 'price' => 29.99, 'discount' => 5])
         );
 
         $this->assertResponseStatusCodeSame(400);
@@ -160,5 +159,71 @@ final class CreateProductControllerTest extends WebTestCase
 
         $this->assertEquals('validation_failed', $body['error']['code']);
         $this->assertEquals('discount: This field was not expected', $body['error']['detail']);
+    }
+
+    public function test_it_returns_400_on_missing_id(): void
+    {
+        $client = static::createClient();
+
+        $client->request(
+            'POST',
+            '/api/products',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['name' => 'Keyboard', 'price' => 29.99])
+        );
+
+        $this->assertResponseStatusCodeSame(400);
+
+        $body = json_decode($client->getResponse()->getContent(), true);
+
+        $this->assertEquals('validation_failed', $body['error']['code']);
+        $this->assertEquals('id: This field is required', $body['error']['detail']);
+    }
+
+    public function test_it_returns_400_on_malformed_id(): void
+    {
+        $client = static::createClient();
+
+        $client->request(
+            'POST',
+            '/api/products',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['id' => 'not-a-ulid', 'name' => 'Keyboard', 'price' => 29.99])
+        );
+
+        $this->assertResponseStatusCodeSame(400);
+
+        $body = json_decode($client->getResponse()->getContent(), true);
+
+        $this->assertEquals('validation_failed', $body['error']['code']);
+        $this->assertEquals('Product id "not-a-ulid" is not a valid ULID', $body['error']['detail']);
+    }
+
+    public function test_it_returns_409_when_the_id_is_already_taken(): void
+    {
+        $client = static::createClient();
+        $repository = static::getContainer()->get(ProductRepositoryInterface::class);
+        $existing = (new ProductBuilder())->build();
+        $repository->save($existing);
+
+        $client->request(
+            'POST',
+            '/api/products',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['id' => $existing->id()->value, 'name' => 'Other', 'price' => 1.5])
+        );
+
+        $this->assertResponseStatusCodeSame(409);
+
+        $body = json_decode($client->getResponse()->getContent(), true);
+
+        $this->assertEquals('conflict', $body['error']['code']);
+        $this->assertEquals(sprintf('Product "%s" already exists', $existing->id()->value), $body['error']['detail']);
     }
 }
